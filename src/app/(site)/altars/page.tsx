@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { altarCountries } from "@/data/altars";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import GlobalPresenceMap from "@/components/GlobalPresenceMap";
 import LocationCard from "@/components/LocationCard";
 import { getAltars } from "@/lib/cms/read";
 
-export const metadata: Metadata = {
-  title: "Our Altars",
-  description: "Find an Elayono Global altar near you across the USA & Canada, Belgium, France and Sweden.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Our Altars",
+    description: `Find an Elayono Global altar near you across ${altarCountries(await getAltars())}.`,
+  };
+}
 
 export default async function AltarsPage() {
   const altars = await getAltars();

@@ -2,8 +2,10 @@ export type Altar = {
   slug: string;
   country: string;
   region: string; // continent / grouping used on the map
+  /** Empty until the city is confirmed. */
   cities: string[];
   summary: string;
+  /** Empty until the times are confirmed. */
   serviceTimes: { label: string; time: string }[];
   address?: string;
   email?: string;
@@ -20,18 +22,68 @@ export type Altar = {
  */
 export const altars: Altar[] = [
   {
-    slug: "usa-canada",
-    country: "USA & Canada",
-    region: "North America",
-    cities: ["Multiple cities across the USA & Canada"],
+    slug: "sweden",
+    country: "Sweden",
+    region: "Europe",
+    cities: ["Stockholm"],
     summary:
-      "Our North American family gathers across multiple cities in the United States and Canada, carrying the Elayono Global vision to communities throughout the region.",
+      "In the Nordic region, our Sweden altar is a beacon of hope and community, gathering believers for worship, prayer and fellowship.",
+    serviceTimes: [
+      { label: "Sunday Worship", time: "12:00 PM (local time)" },
+      { label: "Midweek Prayer", time: "Wednesday, 6:30 PM (local time)" },
+    ],
+    map: { x: 54, y: 15 },
+    heroImage: "/photos/altar-sweden.jpg",
+  },
+  {
+    slug: "usa",
+    country: "USA",
+    region: "North America",
+    cities: ["Multiple cities across the USA"],
+    summary:
+      "Our USA family gathers across multiple cities in the United States, carrying the Elayono Global vision to communities throughout the country.",
     serviceTimes: [
       { label: "Sunday Worship", time: "10:00 AM (local time)" },
       { label: "Midweek Prayer", time: "Wednesday, 7:00 PM (local time)" },
     ],
-    map: { x: 21, y: 38 },
+    map: { x: 22, y: 40 },
     heroImage: "/photos/altar-usa-canada.jpg",
+  },
+  {
+    slug: "canada",
+    country: "Canada",
+    region: "North America",
+    cities: ["Multiple cities across Canada"],
+    summary:
+      "Our Canada family gathers across multiple cities, carrying the Elayono Global vision to communities throughout the country.",
+    serviceTimes: [
+      { label: "Sunday Worship", time: "10:00 AM (local time)" },
+      { label: "Midweek Prayer", time: "Wednesday, 7:00 PM (local time)" },
+    ],
+    map: { x: 20, y: 26 },
+    heroImage: "/photos/event-conference.jpg",
+  },
+  {
+    slug: "switzerland",
+    country: "Switzerland",
+    region: "Europe",
+    cities: [],
+    summary:
+      "Our Switzerland altar brings believers together for worship, prayer and fellowship as part of the Elayono Global family.",
+    serviceTimes: [],
+    map: { x: 52, y: 34 },
+    heroImage: "/photos/news-conference.jpg",
+  },
+  {
+    slug: "england",
+    country: "England",
+    region: "Europe",
+    cities: [],
+    summary:
+      "Our England altar brings believers together for worship, prayer and fellowship as part of the Elayono Global family.",
+    serviceTimes: [],
+    map: { x: 43.5, y: 24 },
+    heroImage: "/photos/cta-ministries.jpg",
   },
   {
     slug: "belgium",
@@ -44,7 +96,7 @@ export const altars: Altar[] = [
       { label: "Sunday Worship", time: "11:00 AM (local time)" },
       { label: "Midweek Prayer", time: "Wednesday, 7:00 PM (local time)" },
     ],
-    map: { x: 49, y: 27 },
+    map: { x: 49.5, y: 26 },
     heroImage: "/photos/altar-belgium.jpg",
   },
   {
@@ -58,21 +110,13 @@ export const altars: Altar[] = [
       { label: "Sunday Worship", time: "11:00 AM (local time)" },
       { label: "Midweek Prayer", time: "Thursday, 7:00 PM (local time)" },
     ],
-    map: { x: 48, y: 30 },
+    map: { x: 46, y: 34 },
     heroImage: "/photos/altar-france.jpg",
   },
-  {
-    slug: "sweden",
-    country: "Sweden",
-    region: "Europe",
-    cities: ["Stockholm"],
-    summary:
-      "In the Nordic region, our Sweden altar is a beacon of hope and community, gathering believers for worship, prayer and fellowship.",
-    serviceTimes: [
-      { label: "Sunday Worship", time: "12:00 PM (local time)" },
-      { label: "Midweek Prayer", time: "Wednesday, 6:30 PM (local time)" },
-    ],
-    map: { x: 53, y: 19 },
-    heroImage: "/photos/altar-sweden.jpg",
-  },
 ];
+
+/** The altars as they read in a sentence: "Sweden, the USA and Canada". */
+export function altarCountries(list: Pick<Altar, "country">[]) {
+  const names = list.map((altar) => (altar.country === "USA" ? "the USA" : altar.country));
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names.join("");
+}

@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import Link from "next/link";
 import type { Altar } from "@/data/altars";
 
+/** In drawing units: the map is 100 wide and 62 tall, while altar positions are percentages. */
 const HUB = { x: 50, y: 54 };
 
 function arcPath(from: { x: number; y: number }, to: { x: number; y: number }) {
@@ -34,7 +35,7 @@ export default function GlobalPresenceMap({ altars }: { altars: Altar[] }) {
           {altars.map((a) => (
             <path
               key={a.slug}
-              d={arcPath(HUB, a.map)}
+              d={arcPath(HUB, { x: a.map.x, y: a.map.y * 0.62 })}
               fill="none"
               stroke="var(--color-brand-500)"
               strokeWidth={active?.slug === a.slug ? 0.5 : 0.25}
@@ -85,7 +86,7 @@ export default function GlobalPresenceMap({ altars }: { altars: Altar[] }) {
           >
             <div>
               <p className="font-semibold text-ink">{a.country}</p>
-              <p className="text-xs text-slate">{a.cities.join(", ")}</p>
+              <p className="text-xs text-slate">{a.cities.join(", ") || a.region}</p>
             </div>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="shrink-0 text-brand-500" aria-hidden>
               <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />

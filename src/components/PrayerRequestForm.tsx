@@ -4,7 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 
 const categories = ["Healing", "Family", "Finances", "Salvation", "Guidance", "Thanksgiving", "Other"];
 
-export default function PrayerRequestForm() {
+export default function PrayerRequestForm({ altars }: { altars: string[] }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -65,10 +65,9 @@ export default function PrayerRequestForm() {
         <Field label="Nearest Altar (optional)" htmlFor="altar">
           <select id="altar" name="altar" className={inputClass}>
             <option value="">Select an altar</option>
-            <option>USA &amp; Canada</option>
-            <option>Belgium</option>
-            <option>France</option>
-            <option>Sweden</option>
+            {altars.map((altar) => (
+              <option key={altar}>{altar}</option>
+            ))}
             <option>Online / Other</option>
           </select>
         </Field>

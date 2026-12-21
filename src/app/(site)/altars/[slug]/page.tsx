@@ -51,7 +51,10 @@ export default async function AltarDetailPage({
       <section className="py-20 sm:py-28">
         <div className="container-elayono grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="flex flex-col gap-6">
-            <SectionHeading eyebrow="Service Times" title={`Join Us in ${altar.cities[0]}`} />
+            <SectionHeading eyebrow="Service Times" title={`Join Us in ${altar.cities[0] ?? altar.country}`} />
+            {altar.serviceTimes.length === 0 && (
+              <p className="text-base text-slate">Contact us for the service times at this altar.</p>
+            )}
             <div className="grid gap-4 sm:grid-cols-2">
               {altar.serviceTimes.map((t) => (
                 <div key={t.label} className="rounded-2xl border border-line bg-white p-5">

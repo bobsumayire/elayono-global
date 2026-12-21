@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // USA and Canada were one altar page before they were listed separately.
+      { source: "/altars/usa-canada", destination: "/altars", permanent: true },
       { source: "/news", destination: "/blog", permanent: true },
       { source: "/news/:slug", destination: "/blog/:slug", permanent: true },
     ];

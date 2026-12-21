@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { altarCountries } from "@/data/altars";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
@@ -44,7 +45,7 @@ export default async function AboutPage() {
               Elayono Global was founded by Rev Prophet Ernest NYIRINDEKWE out of a clear calling
               to preach the Gospel and see lives transformed by the power of God. What began as a
               single altar has grown into an international ministry, with congregations now
-              gathering across the USA &amp; Canada, Belgium, France and Sweden.
+              gathering across {altarCountries(altars)}.
             </p>
             <p>
               We exist to proclaim the Gospel with excellence, to disciple believers into

@@ -13,9 +13,9 @@ export type Testimony = {
 export const testimonies: Testimony[] = [
   {
     name: "Member Testimony",
-    altar: "USA & Canada Altar",
+    altar: "USA Altar",
     quote:
-      "Sample testimony placeholder — replace with a real story of transformation from a member of the USA & Canada altar.",
+      "Sample testimony placeholder — replace with a real story of transformation from a member of the USA altar.",
   },
   {
     name: "Member Testimony",

@@ -50,6 +50,7 @@ export default async function WatchLivePage() {
               {altars.map((a) => (
                 <div key={a.slug} className="flex flex-col gap-1.5 py-4 first:pt-0 last:pb-0">
                   <p className="font-semibold text-ink">{a.country}</p>
+                  {a.serviceTimes.length === 0 && <p className="text-sm text-slate">Contact us for service times.</p>}
                   {a.serviceTimes.map((t) => (
                     <p key={t.label} className="text-sm text-slate">
                       {t.label}: <span className="font-medium text-ink">{t.time}</span>

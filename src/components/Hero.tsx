@@ -2,7 +2,7 @@ import Image from "next/image";
 import Button from "./Button";
 import LogoMark from "./LogoMark";
 
-export default function Hero() {
+export default function Hero({ nations }: { nations: number }) {
   return (
     <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-ink">
       <Image
@@ -47,7 +47,7 @@ export default function Hero() {
         </div>
 
         <div className="flex animate-fade-up flex-wrap items-center gap-x-10 gap-y-4 pt-6 text-white/70 [animation-delay:400ms]">
-          <Stat value="4" label="Nations & Growing" />
+          <Stat value={String(nations)} label="Nations & Growing" />
           <Stat value="10+" label="Cities Reached" />
           <Stat value="1" label="Global Family" />
         </div>

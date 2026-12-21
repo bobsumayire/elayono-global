@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import { altarCountries } from "@/data/altars";
 import PortraitPlaceholder from "@/components/PortraitPlaceholder";
 import ContentImage from "@/components/ContentImage";
 import SectionHeading from "@/components/SectionHeading";
@@ -26,7 +27,7 @@ export default async function Home() {
 
   return (
     <>
-      <Hero />
+      <Hero nations={altars.length} />
 
       {/* Welcome */}
       <section className="swoop-divider py-20 sm:py-28">
@@ -34,7 +35,7 @@ export default async function Home() {
           <SectionHeading
             eyebrow="Welcome to Elayono Global"
             title="A global church family, rooted in one faith"
-            description="Elayono Global is an international Christian ministry with altars across the USA & Canada, Belgium, France and Sweden — and a vision that continues to grow into more nations. Wherever you find us, you'll find the same heart: proclaiming the Gospel, transforming lives, and building a community of faith that feels like home."
+            description={`Elayono Global is an international Christian ministry with altars across ${altarCountries(altars)} — and a vision that continues to grow into more nations. Wherever you find us, you'll find the same heart: proclaiming the Gospel, transforming lives, and building a community of faith that feels like home.`}
           />
           <div className="grid grid-cols-2 gap-4">
             {[

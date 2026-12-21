@@ -25,7 +25,7 @@ export const events: EventItem[] = [
     endDate: "2026-10-25",
     time: "1:00 PM - 9:00 PM daily",
     location: "DoubleTree by Hilton, 363 Maine Mall Road, Portland, Maine, USA",
-    altarSlug: "usa-canada",
+    altarSlug: "usa",
     category: "Prayer",
     summary:
       "Get In Your Season — three days of prayer live in Maine, hosted by Rev. Prophet Ernest Nyirindekwe with worshipers Willy, Aime Frank and pianist Nzungu.",
