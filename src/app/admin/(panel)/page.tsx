@@ -19,6 +19,11 @@ export default async function AdminHome() {
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Link href="/admin/visitors" className="rounded-3xl border border-line bg-white p-6 transition-shadow hover:shadow-lg">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Audience</p>
+          <h2 className="mt-2 text-xl font-bold text-ink">Visitors</h2>
+          <p className="mt-2 text-sm text-slate">See who has visited, from which country, and what they viewed.</p>
+        </Link>
         <Link href="/admin/media" className="rounded-3xl border border-line bg-white p-6 transition-shadow hover:shadow-lg">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand-600">Library</p>
           <h2 className="mt-2 text-xl font-bold text-ink">Media</h2>

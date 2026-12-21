@@ -8,6 +8,7 @@ import { collections } from "@/lib/cms/schema";
 
 const links = [
   { href: "/admin", label: "Overview", exact: true },
+  { href: "/admin/visitors", label: "Visitors" },
   { href: "/admin/media", label: "Media library" },
   ...collections.map((collection) => ({
     href: `/admin/content/${collection.name}`,
