@@ -11,7 +11,7 @@ export const siteConfig = {
   social: {
     facebook: "https://facebook.com/elayonoglobal",
     instagram: "https://instagram.com/elayonoglobal",
-    youtube: "https://youtube.com/@elayonoglobal",
+    youtube: "https://www.youtube.com/@propheternestnyirindekwe715",
     tiktok: "https://tiktok.com/@elayonoglobal",
   },
 };
