@@ -25,8 +25,14 @@ export default function EntryForm({
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState("");
   const [pending, setPending] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [notice, setNotice] = useState(Boolean(saved));
 
-  const set = (key: string, value: string) => setValues((current) => ({ ...current, [key]: value }));
+  const set = (key: string, value: string) => {
+    setDirty(true);
+    setValues((current) => ({ ...current, [key]: value }));
+  };
+  const showSaved = (notice || Boolean(saved)) && !dirty && !pending;
 
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -35,11 +41,20 @@ export default function EntryForm({
     const next = { ...values };
     if (schema.fields.some((field) => field.key === "slug") && !next.slug.trim() && next.title) {
       next.slug = slugify(next.title);
-      set("slug", next.slug);
+      setValues((current) => ({ ...current, slug: next.slug }));
     }
-    const result = await saveEntry(schema.name, originalId, next);
-    if (result?.error) {
-      setError(result.error);
+    try {
+      const result = await saveEntry(schema.name, originalId, next);
+      if (result && "error" in result && result.error) {
+        setError(result.error);
+        return;
+      }
+      setDirty(false);
+      setNotice(true);
+      if (result && "id" in result && result.id && result.id !== originalId) {
+        router.replace(`/admin/content/${schema.name}/${result.id}?saved=1`);
+      }
+    } finally {
       setPending(false);
     }
   };
@@ -67,7 +82,7 @@ export default function EntryForm({
         values={values}
         set={set}
         error={error}
-        saved={saved}
+        saved={showSaved}
         pending={pending}
         photos={photos}
         originalId={originalId}
@@ -92,7 +107,7 @@ export default function EntryForm({
 
   return (
     <form onSubmit={onSubmit} className="flex max-w-3xl flex-col gap-5">
-      {saved && <p className="rounded-2xl bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-700">Saved. The website is updated.</p>}
+      {showSaved && <p className="rounded-2xl bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-700">Saved. The website is updated.</p>}
       {error && <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
 
       {schema.fields.map((field) => (
@@ -191,7 +206,7 @@ export default function EntryForm({
           disabled={pending}
           className="rounded-full bg-brand-500 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-60"
         >
-          {pending ? "Saving…" : "Save"}
+          {pending ? "Saving…" : showSaved ? "Saved" : "Save"}
         </button>
         {!schema.singleton && originalId !== "new" && (
           <button

@@ -38,7 +38,7 @@ export async function saveEntry(collection: string, originalId: string, values: 
     if (originalId && originalId !== "new" && originalId !== parsed.id) await store.remove(collection, originalId);
     await store.put(collection, parsed.id, parsed.data);
     revalidatePath("/", "layout");
-    redirect(schema.singleton ? `/admin/content/${collection}?saved=1` : `/admin/content/${collection}/${parsed.id}?saved=1`);
+    return { id: parsed.id };
   } catch (error) {
     rethrowRedirect(error);
     return { error: error instanceof Error ? error.message : "The entry could not be saved." };

@@ -118,7 +118,7 @@ export default function ArticleEditor({
               disabled={pending || storyBusy}
               className="rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-60"
             >
-              {storyBusy ? "Adding photo…" : pending ? "Saving…" : "Save"}
+              {storyBusy ? "Adding photo…" : pending ? "Saving…" : saved ? "Saved" : "Save"}
             </button>
           </div>
         </div>
